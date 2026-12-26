@@ -1,0 +1,1135 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try Out TKA - SMP Negeri 2 Ciomas (2026/2027)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Animasi transisi halus antar halaman */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Styling khusus saat mencetak / simpan PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      header {
+        background: #1e3a8a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER RESMI ==================== -->
+  <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Identitas Sekolah & Logo -->
+      <div class="flex items-center gap-3.5 w-full sm:w-auto">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 shadow-md flex items-center justify-center shrink-0 overflow-hidden border-2 border-blue-200">
+          <!-- Mencoba memuat logo.png; jika gagal otomatis tampil SVG fallback -->
+          <img
+            id="school-logo"
+            src="logo.png"
+            alt="Logo SMPN 2 Ciomas"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+          />
+          <div id="logo-fallback" class="hidden w-full h-full rounded-full bg-blue-900 text-white flex flex-col items-center justify-center">
+            <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z" />
+            </svg>
+            <span class="text-[7px] font-bold tracking-wider uppercase leading-none mt-0.5">SMPN 2</span>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="inline-flex items-center gap-1.5 bg-blue-800/70 border border-blue-400/30 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-amber-300 mb-1">
+            <span>&#9733;</span> Simulasi Resmi Berbasis Komputer
+          </div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight truncate">
+            Try Out TKA - SMP Negeri 2 Ciomas
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100/90">
+            Tes Kemampuan Akademik &bull; Tahun Ajaran 2026/2027
+          </p>
+        </div>
+      </div>
+
+      <!-- Status Sistem -->
+      <div class="no-print flex items-center gap-2 bg-blue-950/60 border border-blue-400/25 rounded-xl px-3.5 py-2 shrink-0 self-start sm:self-center">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div class="leading-tight">
+          <div class="text-[11px] text-blue-200 font-medium">Status Sistem</div>
+          <div class="text-xs font-bold text-white">Online &amp; Siap Digunakan</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- 1. HALAMAN REGISTRASI PESERTA -->
+    <section id="view-register" class="fade-in grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Kolom Kiri: Petunjuk Pengerjaan & Statistik Bank Soal -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center font-bold">i</div>
+            <h2 class="text-lg font-bold text-slate-900">Petunjuk Pengerjaan</h2>
+          </div>
+          <ol class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Lengkapi <strong>Nama Lengkap</strong>, <strong>NISN / Nomor Peserta</strong>, dan pilih <strong>Kelas (9A - 9D)</strong> dengan benar.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Pilih salah satu paket mata pelajaran (10 soal) atau <strong>Paket Lengkap TKA 2027</strong> (20 soal campuran).</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Waktu pengerjaan adalah <strong>30 menit</strong> (paket lengkap) atau <strong>20 menit</strong> (per mata pelajaran).</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>Gunakan tombol <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-xs">Ragu-ragu</span> jika ingin menandai soal untuk ditinjau kembali.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <span>Setelah selesai, skor akhir, evaluasi, serta <strong>pembahasan lengkap</strong> akan langsung ditampilkan.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Ringkasan Bank Soal -->
+        <div class="bg-gradient-to-br from-blue-900 to-blue-800 rounded-2xl shadow-md p-5 text-white">
+          <p class="text-xs font-semibold uppercase tracking-wider text-blue-200 mb-3">Bank Soal Tersedia</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+              <div class="text-2xl sm:text-3xl font-extrabold">40</div>
+              <div class="text-xs text-blue-100 mt-0.5">Total Butir Soal</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+              <div class="text-2xl sm:text-3xl font-extrabold">4</div>
+              <div class="text-xs text-blue-100 mt-0.5">Bidang Uji TKA</div>
+            </div>
+          </div>
+          <p class="text-xs text-blue-200/90 mt-3">
+            SMP Negeri 2 Ciomas &bull; Kabupaten Serang, Banten
+          </p>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Formulir Registrasi -->
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="mb-5">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Registrasi Peserta Try Out</h2>
+          <p class="text-sm text-slate-500 mt-1">Silakan isi data diri Anda untuk mengaktifkan tombol mulai ujian.</p>
+        </div>
+
+        <form id="register-form" class="space-y-4" onsubmit="event.preventDefault(); startExam();">
+          <div>
+            <label for="input-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Nama Lengkap <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="input-name"
+              placeholder="Contoh: Ahmad Fauzan Pratama"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-nisn" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                NISN / Nomor Peserta <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="input-nisn"
+                placeholder="Contoh: 0091234567"
+                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              />
+            </div>
+            <div>
+              <label for="input-class" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Kelas <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="input-class"
+                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              >
+                <option value="">-- Pilih Kelas --</option>
+                <option value="9A">Kelas 9A</option>
+                <option value="9B">Kelas 9B</option>
+                <option value="9C">Kelas 9C</option>
+                <option value="9D">Kelas 9D</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Pilihan Paket -->
+          <div class="pt-1">
+            <label class="block text-sm font-semibold text-slate-700 mb-2">
+              Pilih Paket Try Out <span class="text-red-500">*</span>
+            </label>
+            <div id="package-list" class="space-y-2.5">
+              <!-- Di-render lewat JS -->
+            </div>
+          </div>
+
+          <!-- Tombol Mulai -->
+          <div class="pt-3">
+            <button
+              type="submit"
+              id="btn-start"
+              disabled
+              class="w-full py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow-sm disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed bg-blue-800 hover:bg-blue-900 text-white active:scale-[0.99]"
+            >
+              <span>Mulai Try Out</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN UJIAN (CBT) -->
+    <section id="view-exam" class="hidden fade-in space-y-5">
+      <!-- Bar Informasi Ujian & Timer -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-semibold text-blue-700 uppercase tracking-wide" id="exam-package-label">Paket Lengkap TKA 2027</div>
+          <div class="text-sm sm:text-base font-bold text-slate-900" id="exam-student-info">Nama Siswa &bull; Kelas 9A</div>
+        </div>
+        <div class="flex items-center gap-3 self-start sm:self-center">
+          <div id="timer-box" class="flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-900 px-4 py-2 rounded-xl font-mono font-extrabold text-lg sm:text-xl">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display">30:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout Soal & Navigasi -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Area Soal -->
+        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 flex flex-col min-h-[420px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-blue-900 text-white text-xs font-bold" id="q-number-badge">Soal 1 / 20</span>
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold" id="q-subject-badge">Matematika</span>
+            </div>
+            <span id="q-doubt-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Ragu-ragu</span>
+          </div>
+
+          <div class="py-5 flex-1">
+            <p id="q-text" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed whitespace-pre-line mb-6"></p>
+            <div id="q-options" class="space-y-3">
+              <!-- Opsi A, B, C, D -->
+            </div>
+          </div>
+
+          <!-- Tombol Navigasi Bawah Soal -->
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+            <button
+              type="button"
+              id="btn-prev"
+              onclick="navigateQuestion(-1)"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            >
+              &larr; Sebelumnya
+            </button>
+
+            <button
+              type="button"
+              id="btn-doubt"
+              onclick="toggleDoubt()"
+              class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-semibold text-sm transition"
+            >
+              &#9873; Ragu-ragu
+            </button>
+
+            <button
+              type="button"
+              id="btn-next"
+              onclick="navigateQuestion(1)"
+              class="px-4 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm transition"
+            >
+              Selanjutnya &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Navigasi Nomor Soal -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slate-900 text-sm">Navigasi Nomor Soal</h3>
+            <span class="text-xs text-slate-500 font-medium" id="answered-count">0 / 20 Terjawab</span>
+          </div>
+
+          <div id="q-nav-grid" class="grid grid-cols-5 gap-2 mb-5">
+            <!-- Tombol nomor 1..N -->
+          </div>
+
+          <!-- Legenda Warna -->
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 mb-5 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-slate-200 border border-slate-300"></span> Belum dijawab</div>
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-emerald-600"></span> Sudah dijawab</div>
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-400"></span> Ragu-ragu</div>
+            <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-white border-2 border-blue-900"></span> Soal aktif</div>
+          </div>
+
+          <button
+            type="button"
+            onclick="openConfirmModal()"
+            class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition"
+          >
+            Selesai &amp; Kumpulkan
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN HASIL & PEMBAHASAN -->
+    <section id="view-result" class="hidden fade-in space-y-6">
+      <!-- Kartu Skor Utama -->
+      <div class="print-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-900 to-blue-800 px-6 py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-200">Laporan Hasil Try Out TKA 2027</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5" id="res-name">-</h2>
+            <p class="text-sm text-blue-100" id="res-meta">-</p>
+          </div>
+          <div class="bg-white/15 border border-white/20 rounded-2xl px-6 py-3 text-center self-start sm:self-center">
+            <div class="text-xs font-semibold text-blue-100 uppercase">Skor Akhir</div>
+            <div class="text-4xl font-extrabold tracking-tight" id="res-score">0</div>
+            <div class="text-xs font-bold text-amber-300 mt-0.5" id="res-grade">-</div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-center">
+              <div class="text-xs text-slate-500 font-medium">Total Soal</div>
+              <div class="text-xl font-extrabold text-slate-900" id="res-total">0</div>
+            </div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-center">
+              <div class="text-xs text-emerald-700 font-medium">Jawaban Benar</div>
+              <div class="text-xl font-extrabold text-emerald-700" id="res-correct">0</div>
+            </div>
+            <div class="rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-center">
+              <div class="text-xs text-rose-700 font-medium">Salah / Kosong</div>
+              <div class="text-xl font-extrabold text-rose-700" id="res-wrong">0</div>
+            </div>
+            <div class="rounded-xl bg-blue-50 border border-blue-200 p-3.5 text-center">
+              <div class="text-xs text-blue-700 font-medium">Durasi</div>
+              <div class="text-xl font-extrabold text-blue-900" id="res-duration">-</div>
+            </div>
+          </div>
+
+          <div class="no-print flex flex-wrap gap-3">
+            <button
+              type="button"
+              onclick="window.print()"
+              class="px-5 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-bold text-sm shadow-sm transition flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              Cetak / Simpan PDF
+            </button>
+            <button
+              type="button"
+              onclick="resetApp()"
+              class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition"
+            >
+              Kerjakan Ulang / Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pembahasan Lengkap -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-extrabold text-slate-900">Pembahasan &amp; Kunci Jawaban</h3>
+        <div id="review-container" class="space-y-4">
+          <!-- Daftar pembahasan soal -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="no-print bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+      &copy; 2026/2027 <strong>SMP Negeri 2 Ciomas</strong>, Kabupaten Serang, Banten. Aplikasi Simulasi Try Out TKA.
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL KONFIRMASI KUMPUL ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 fade-in">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">Kumpulkan Jawaban?</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 mb-5 leading-relaxed">
+        Pastikan semua soal sudah Anda periksa sebelum mengakhiri Try Out.
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeConfirmModal()"
+          class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          onclick="finishExam()"
+          class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition"
+        >
+          Ya, Kumpulkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT APLIKASI & BANK SOAL ==================== -->
+  <script>
+    // 1. DEFINISI PAKET UJIAN
+    const PACKAGES = [
+      {
+        id: "lengkap",
+        title: "Paket Lengkap TKA 2027",
+        badge: "REKOMENDASI",
+        desc: "20 Soal Campuran (MTK, B. Indo, IPA, B. Inggris)",
+        durationMinutes: 30,
+        questionCount: 20,
+        color: "amber"
+      },
+      {
+        id: "matematika",
+        title: "Matematika / Numerasi",
+        badge: "",
+        desc: "10 Soal Logika, Aljabar, Geometri & Statistika",
+        durationMinutes: 20,
+        questionCount: 10,
+        color: "blue"
+      },
+      {
+        id: "bindo",
+        title: "Bahasa Indonesia / Literasi",
+        badge: "",
+        desc: "10 Soal Pemahaman Teks, Ejaan & Ide Pokok",
+        durationMinutes: 20,
+        questionCount: 10,
+        color: "emerald"
+      },
+      {
+        id: "ipa",
+        title: "Ilmu Pengetahuan Alam (IPA)",
+        badge: "",
+        desc: "10 Soal Fisika, Biologi & Kimia Terapan",
+        durationMinutes: 20,
+        questionCount: 10,
+        color: "indigo"
+      },
+      {
+        id: "bing",
+        title: "Bahasa Inggris",
+        badge: "",
+        desc: "10 Soal Reading, Grammar & Vocabulary",
+        durationMinutes: 20,
+        questionCount: 10,
+        color: "purple"
+      }
+    ];
+
+    // 2. BANK SOAL (40 BUTIR SOAL ASLI SMP KELAS 9)
+    const QUESTION_BANK = {
+      matematika: [
+        {
+          q: "Hasil dari (-18) + 24 ÷ (-6) × 3 adalah ...",
+          options: ["-30", "-6", "6", "-24"],
+          answer: 0,
+          explanation: "Kerjakan pembagian dan perkalian terlebih dahulu dari kiri ke kanan: 24 ÷ (-6) = -4, lalu -4 × 3 = -12. Terakhir, (-18) + (-12) = -30."
+        },
+        {
+          q: "Bentuk sederhana dari (2^3 × 2^5) ÷ 2^4 adalah ...",
+          options: ["2^2", "2^3", "2^4", "2^5"],
+          answer: 2,
+          explanation: "Sifat pangkat: a^m × a^n = a^(m+n) dan a^m ÷ a^n = a^(m-n). Maka 2^(3+5-4) = 2^4."
+        },
+        {
+          q: "Diketahui persamaan linear 3(x - 2) = 2x + 4. Nilai dari x + 5 adalah ...",
+          options: ["10", "12", "15", "18"],
+          answer: 2,
+          explanation: "3x - 6 = 2x + 4 => 3x - 2x = 4 + 6 => x = 10. Jadi, nilai x + 5 = 10 + 5 = 15."
+        },
+        {
+          q: "Perbandingan uang Ani dan Budi adalah 3 : 5. Jika selisih uang mereka Rp40.000,00, jumlah uang mereka berdua adalah ...",
+          options: ["Rp120.000,00", "Rp160.000,00", "Rp180.000,00", "Rp200.000,00"],
+          answer: 1,
+          explanation: "Selisih rasio = 5 - 3 = 2 bagian = Rp40.000 => 1 bagian = Rp20.000. Jumlah rasio = 3 + 5 = 8 bagian => 8 × Rp20.000 = Rp160.000."
+        },
+        {
+          q: "Sebuah segitiga siku-siku memiliki panjang sisi siku-siku 9 cm dan 12 cm. Panjang sisi miring (hipotenusa) segitiga tersebut adalah ...",
+          options: ["13 cm", "14 cm", "15 cm", "18 cm"],
+          answer: 2,
+          explanation: "Teorema Pythagoras: c = √(9² + 12²) = √(81 + 144) = √225 = 15 cm."
+        },
+        {
+          q: "Gradien garis yang melalui titik A(2, 3) dan B(6, 11) adalah ...",
+          options: ["1", "2", "3", "4"],
+          answer: 1,
+          explanation: "Gradien m = (y₂ - y₁) / (x₂ - x₁) = (11 - 3) / (6 - 2) = 8 / 4 = 2."
+        },
+        {
+          q: "Volume sebuah tabung dengan jari-jari alas 7 cm dan tinggi 10 cm (π = 22/7) adalah ...",
+          options: ["1.540 cm³", "1.440 cm³", "770 cm³", "440 cm³"],
+          answer: 0,
+          explanation: "V = π × r² × t = (22/7) × 7 × 7 × 10 = 22 × 7 × 10 = 1.540 cm³."
+        },
+        {
+          q: "Nilai rata-rata ulangan Matematika dari 5 siswa adalah 80. Jika ditambah satu siswa dengan nilai 92, rata-rata yang baru menjadi ...",
+          options: ["81", "82", "83", "84"],
+          answer: 1,
+          explanation: "Total nilai awal = 5 × 80 = 400. Total baru = 400 + 92 = 492. Rata-rata baru = 492 ÷ 6 = 82."
+        },
+        {
+          q: "Dalam sebuah kantong terdapat 4 bola merah, 5 bola biru, dan 3 bola kuning. Peluang terambilnya satu bola biru secara acak adalah ...",
+          options: ["1/3", "5/12", "1/4", "7/12"],
+          answer: 1,
+          explanation: "Total bola = 4 + 5 + 3 = 12. Peluang biru = jumlah bola biru / total bola = 5/12."
+        },
+        {
+          q: "Barisan aritmetika: 4, 9, 14, 19, ... Suku ke-15 dari barisan tersebut adalah ...",
+          options: ["69", "74", "79", "84"],
+          answer: 1,
+          explanation: "a = 4, b = 5. Rumus Uₙ = a + (n - 1)b => U₁₅ = 4 + (14 × 5) = 4 + 70 = 74."
+        }
+      ],
+      bindo: [
+        {
+          q: "Bacalah paragraf berikut:\n\"Penggunaan sampah plastik sekali pakai di lingkungan sekolah masih cukup tinggi. Oleh karena itu, SMP Negeri 2 Ciomas mulai menerapkan program membawa botol minum (tumbler) sendiri. Langkah ini terbukti mengurangi volume sampah plastik harian di kantin sekolah.\"\nIde pokok paragraf tersebut adalah ...",
+          options: [
+            "Bahaya plastik bagi kesehatan siswa",
+            "Program membawa tumbler untuk mengurangi sampah plastik di sekolah",
+            "Kantin sekolah menjual minuman kemasan",
+            "Sampah plastik sulit didaur ulang"
+          ],
+          answer: 1,
+          explanation: "Kalimat utama menjelaskan penerapan program tumbler oleh sekolah sebagai solusi mengurangi sampah plastik."
+        },
+        {
+          q: "Kalimat berikut yang menggunakan ejaan (PUEBI/EYD) yang tepat adalah ...",
+          options: [
+            "Ibu membeli gula, kopi, dan teh di warung pak Budi.",
+            "Siswa kelas IX sedang melaksanakan simulasi try out.",
+            "Rapat itu dilaksanakan pada hari senin di aula sekolah.",
+            "Mereka pergi ke Bandung naik Kereta Api."
+          ],
+          answer: 1,
+          explanation: "Opsi B tepat. Pada A 'Pak' harus kapital, pada C 'Senin' harus kapital, pada D 'kereta api' ditulis huruf kecil."
+        },
+        {
+          q: "Majas yang membandingkan benda mati seolah-olah memiliki sifat atau perilaku seperti manusia disebut majas ...",
+          options: ["Hiperbola", "Metafora", "Personifikasi", "Simile"],
+          answer: 2,
+          explanation: "Personifikasi memberikan sifat manusia pada benda mati, contohnya 'angin berbisik lembut di pepohonan'."
+        },
+        {
+          q: "Sinonim kata 'inovasi' dalam kalimat \"Sekolah mendorong inovasi pembelajaran digital\" adalah ...",
+          options: ["Pembaruan", "Penundaan", "Penolakan", "Penurunan"],
+          answer: 0,
+          explanation: "Inovasi bermakna pengenalan hal-hal baru atau pembaruan."
+        },
+        {
+          q: "Teks yang bertujuan meyakinkan pembaca agar melakukan sesuatu sesuai pendapat penulis disebut teks ...",
+          options: ["Deskripsi", "Narasi", "Persuasi", "Eksplanasi"],
+          answer: 2,
+          explanation: "Teks persuasi berisi ajakan atau bujukan yang disertai alasan dan bukti agar pembaca terpengaruh."
+        },
+        {
+          q: "Perhatikan kalimat berikut: \"Meskipun hujan deras, ... tetap berangkat ke sekolah.\"\nKata hubung (konjungsi) yang tidak perlu diulang dan subjek yang tepat untuk melengkapi kalimat adalah ...",
+          options: ["tetapi ia", "ia", "namun ia", "melainkan ia"],
+          answer: 1,
+          explanation: "Konjungsi 'meskipun' sudah menyatakan hubungan pertentangan, sehingga tidak boleh dipasangkan lagi dengan 'tetapi' atau 'namun'."
+        },
+        {
+          q: "Bagian teks prosedur yang berisi langkah-langkah yang harus dilakukan secara berurutan disebut ...",
+          options: ["Tujuan", "Alat dan bahan", "Langkah-langkah", "Penegasan ulang"],
+          answer: 2,
+          explanation: "Struktur inti teks prosedur yang memuat urutan kerja dari awal hingga akhir adalah bagian langkah-langkah."
+        },
+        {
+          q: "Penulisan kalimat langsung yang benar adalah ...",
+          options: [
+            "\"Kapan kita mulai latihan?\" tanya Rina.",
+            "\"Kapan kita mulai latihan?\", tanya Rina.",
+            "Tanya Rina, \"kapan kita mulai latihan?\"",
+            "\"Kapan kita mulai latihan\" tanya Rina?"
+          ],
+          answer: 0,
+          explanation: "Setelah tanda tanya (?) atau tanda seru (!) di dalam tanda petik tidak perlu diberi tanda koma lagi."
+        },
+        {
+          q: "Makna ungkapan 'banting tulang' dalam kalimat \"Ayah banting tulang demi pendidikan anak-anaknya\" adalah ...",
+          options: ["Bermalas-malasan", "Bekerja keras", "Bepergian jauh", "Sakit parah"],
+          answer: 1,
+          explanation: "Ungkapan 'banting tulang' bermakna bekerja sangat keras."
+        },
+        {
+          q: "Unsur intrinsik cerita yang menjelaskan waktu, tempat, dan suasana terjadinya peristiwa adalah ...",
+          options: ["Alur", "Tema", "Latar", "Amanat"],
+          answer: 2,
+          explanation: "Latar (setting) mencakup keterangan tempat, waktu, dan suasana dalam sebuah karya sastra."
+        }
+      ],
+      ipa: [
+        {
+          q: "Satuan Internasional (SI) untuk gaya adalah ...",
+          options: ["Joule", "Watt", "Newton", "Pascal"],
+          answer: 2,
+          explanation: "Dalam sistem SI, gaya diukur dalam satuan Newton (N)."
+        },
+        {
+          q: "Sebuah benda bermassa 4 kg didorong dengan percepatan 3 m/s². Besar gaya yang bekerja pada benda tersebut adalah ...",
+          options: ["7 N", "12 N", "16 N", "24 N"],
+          answer: 1,
+          explanation: "Hukum II Newton: F = m × a = 4 kg × 3 m/s² = 12 N."
+        },
+        {
+          q: "Organ sel tumbuhan yang berfungsi sebagai tempat berlangsungnya fotosintesis adalah ...",
+          options: ["Mitokondria", "Ribosom", "Kloroplas", "Lisosom"],
+          answer: 2,
+          explanation: "Kloroplas mengandung pigmen hijau daun (klorofil) yang menyerap energi cahaya untuk fotosintesis."
+        },
+        {
+          q: "Perubahan wujud benda dari gas langsung menjadi padat disebut ...",
+          options: ["Menyublim", "Mengkristal (deposisi)", "Mengembun", "Membeku"],
+          answer: 1,
+          explanation: "Deposisi atau mengkristal adalah perubahan wujud dari gas ke padat, contohnya terbentuknya salju dari uap air."
+        },
+        {
+          q: "Penyakit kekurangan sel darah merah (hemoglobin) yang menyebabkan tubuh mudah lelah disebut ...",
+          options: ["Hipertensi", "Anemia", "Leukemia", "Diabetes"],
+          answer: 1,
+          explanation: "Anemia terjadi akibat rendahnya kadar hemoglobin atau jumlah sel darah merah di dalam darah."
+        },
+        {
+          q: "Bunyi tidak dapat merambat di ruang hampa udara karena bunyi merupakan gelombang ...",
+          options: ["Elektromagnetik", "Mekanik", "Transversal", "Cahaya"],
+          answer: 1,
+          explanation: "Gelombang bunyi adalah gelombang mekanik longitudinal yang memerlukan medium perantara (padat, cair, atau gas)."
+        },
+        {
+          q: "Zat yang memiliki pH kurang dari 7 dan dapat mengubah warna kertas lakmus biru menjadi merah bersifat ...",
+          options: ["Basa", "Netral", "Asam", "Garam"],
+          answer: 2,
+          explanation: "Larutan asam memiliki pH < 7, berasa masam, dan memerahkan kertas lakmus biru."
+        },
+        {
+          q: "Persilangan antara tanaman berbunga merah dominan (MM) dengan putih resesif (mm) akan menghasilkan keturunan F1 dengan fenotipe ...",
+          options: ["100% putih", "100% merah", "50% merah, 50% putih", "75% merah, 25% putih"],
+          answer: 1,
+          explanation: "Semua keturunan F1 bergenotipe Mm. Karena M dominan terhadap m, seluruhnya (100%) berfenotipe merah."
+        },
+        {
+          q: "Hukum Ohm menyatakan hubungan antara tegangan (V), arus listrik (I), dan hambatan (R). Jika V = 12 volt dan R = 4 ohm, kuat arus listriknya adalah ...",
+          options: ["2 A", "3 A", "4 A", "48 A"],
+          answer: 1,
+          explanation: "I = V / R = 12 V / 4 Ω = 3 Ampere."
+        },
+        {
+          q: "Bagian mata yang berfungsi mengatur jumlah cahaya yang masuk ke dalam mata adalah ...",
+          options: ["Retina", "Kornea", "Iris", "Lensa"],
+          answer: 2,
+          explanation: "Iris mengatur besar kecilnya pupil sehingga mengendalikan jumlah cahaya yang masuk ke mata."
+        }
+      ],
+      bing: [
+        {
+          q: "Choose the correct sentence in Simple Past Tense:",
+          options: [
+            "She go to the library yesterday.",
+            "She went to the library yesterday.",
+            "She goes to the library yesterday.",
+            "She is going to the library yesterday."
+          ],
+          answer: 1,
+          explanation: "Keterangan waktu 'yesterday' menunjukkan Simple Past Tense, sehingga kata kerja bentuk ke-2 dari 'go' adalah 'went'."
+        },
+        {
+          q: "Teacher: \"___ I borrow your dictionary for a minute?\"\nStudent: \"Sure, here it is.\"",
+          options: ["May", "Must", "Will", "Should"],
+          answer: 0,
+          explanation: "'May' digunakan untuk meminta izin dengan sopan."
+        },
+        {
+          q: "What is the antonym of the word \"expensive\"?",
+          options: ["Costly", "Cheap", "Large", "Heavy"],
+          answer: 1,
+          explanation: "Lawan kata dari 'expensive' (mahal) adalah 'cheap' (murah)."
+        },
+        {
+          q: "Read the notice:\n\"KEEP THE CLASSROOM CLEAN\"\nWhere would you most likely find this notice?",
+          options: ["At a swimming pool", "At a school", "At a gas station", "At a hospital ward"],
+          answer: 1,
+          explanation: "Kata 'classroom' (ruang kelas) jelas merujuk pada lingkungan sekolah (school)."
+        },
+        {
+          q: "Rina is the ___ student in her class. She always gets 100 in Math.",
+          options: ["smart", "smarter", "smartest", "more smart"],
+          answer: 2,
+          explanation: "Penggunaan 'the ... in her class' menunjukkan tingkat paling (superlative), jadi bentuknya 'smartest'."
+        },
+        {
+          q: "They ___ football when it started to rain.",
+          options: ["play", "played", "were playing", "are playing"],
+          answer: 2,
+          explanation: "Past Continuous Tense ('were playing') digunakan untuk aktivitas yang sedang berlangsung di masa lalu ketika kejadian lain terjadi."
+        },
+        {
+          q: "Which of the following words is a noun?",
+          options: ["Beautiful", "Quickly", "Education", "Run"],
+          answer: 2,
+          explanation: "'Education' (pendidikan) adalah kata benda (noun). Beautiful = adjective, quickly = adverb, run = verb."
+        },
+        {
+          q: "Budi: \"Thank you for helping me with the homework, Siti.\"\nSiti: \"___\"",
+          options: ["I am sorry.", "You're welcome.", "Goodbye.", "Congratulations!"],
+          answer: 1,
+          explanation: "Respon yang tepat untuk ucapan terima kasih adalah 'You're welcome' (sama-sama)."
+        },
+        {
+          q: "The letter ___ by the principal yesterday.",
+          options: ["writes", "wrote", "was written", "is written"],
+          answer: 2,
+          explanation: "Kalimat pasif masa lampau (Passive Voice - Past Tense): subject + was/were + V3 => 'was written'."
+        },
+        {
+          q: "If it rains tomorrow, we ___ stay at home.",
+          options: ["will", "would", "did", "had"],
+          answer: 0,
+          explanation: "Conditional Sentence Type 1: If + Simple Present, Subject + will + V1."
+        }
+      ]
+    };
+
+    // 3. STATE APLIKASI
+    let selectedPackageId = "";
+    let examQuestions = [];
+    let userAnswers = [];
+    let doubtFlags = [];
+    let currentIndex = 0;
+    let timerInterval = null;
+    let remainingSeconds = 0;
+    let totalDurationSeconds = 0;
+    let studentData = { name: "", nisn: "", className: "", packageTitle: "" };
+
+    // 4. INISIALISASI HALAMAN
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPackages();
+      setupValidationListeners();
+    });
+
+    function renderPackages() {
+      const container = document.getElementById("package-list");
+      container.innerHTML = PACKAGES.map(pkg => {
+        const badgeHtml = pkg.badge
+          ? `<span class="ml-2 px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-amber-100 text-amber-800">${pkg.badge}</span>`
+          : "";
+        return `
+          <label class="package-option flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:border-blue-400 hover:bg-blue-50/40 transition" data-id="${pkg.id}">
+            <input type="radio" name="package" value="${pkg.id}" class="mt-1 w-4 h-4 text-blue-800 focus:ring-blue-600" onchange="selectPackage('${pkg.id}')" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center flex-wrap">
+                <span class="font-bold text-sm text-slate-900">${pkg.title}</span>
+                ${badgeHtml}
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">${pkg.desc} &bull; <strong class="text-slate-700">${pkg.durationMinutes} Menit</strong></p>
+            </div>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function selectPackage(id) {
+      selectedPackageId = id;
+      document.querySelectorAll(".package-option").forEach(el => {
+        if (el.dataset.id === id) {
+          el.classList.add("border-blue-600", "bg-blue-50/60", "ring-1", "ring-blue-600");
+        } else {
+          el.classList.remove("border-blue-600", "bg-blue-50/60", "ring-1", "ring-blue-600");
+        }
+      });
+      validateRegisterForm();
+    }
+
+    function setupValidationListeners() {
+      ["input-name", "input-nisn", "input-class"].forEach(id => {
+        document.getElementById(id).addEventListener("input", validateRegisterForm);
+        document.getElementById(id).addEventListener("change", validateRegisterForm);
+      });
+    }
+
+    function validateRegisterForm() {
+      const name = document.getElementById("input-name").value.trim();
+      const nisn = document.getElementById("input-nisn").value.trim();
+      const className = document.getElementById("input-class").value;
+      const btn = document.getElementById("btn-start");
+      btn.disabled = !(name && nisn && className && selectedPackageId);
+    }
+
+    // 5. MULAI UJIAN
+    function buildQuestionsForPackage(pkgId) {
+      const mapSubject = (items, subjectName) =>
+        items.map(item => ({ ...item, subject: subjectName }));
+
+      if (pkgId === "lengkap") {
+        // Ambil masing-masing 5 soal dari tiap mapel = 20 soal
+        return [
+          ...mapSubject(QUESTION_BANK.matematika.slice(0, 5), "Matematika"),
+          ...mapSubject(QUESTION_BANK.bindo.slice(0, 5), "Bahasa Indonesia"),
+          ...mapSubject(QUESTION_BANK.ipa.slice(0, 5), "IPA"),
+          ...mapSubject(QUESTION_BANK.bing.slice(0, 5), "Bahasa Inggris")
+        ];
+      }
+      const names = {
+        matematika: "Matematika",
+        bindo: "Bahasa Indonesia",
+        ipa: "IPA",
+        bing: "Bahasa Inggris"
+      };
+      return mapSubject(QUESTION_BANK[pkgId], names[pkgId]);
+    }
+
+    function startExam() {
+      const pkg = PACKAGES.find(p => p.id === selectedPackageId);
+      if (!pkg) return;
+
+      studentData = {
+        name: document.getElementById("input-name").value.trim(),
+        nisn: document.getElementById("input-nisn").value.trim(),
+        className: document.getElementById("input-class").value,
+        packageTitle: pkg.title
+      };
+
+      examQuestions = buildQuestionsForPackage(pkg.id);
+      userAnswers = new Array(examQuestions.length).fill(null);
+      doubtFlags = new Array(examQuestions.length).fill(false);
+      currentIndex = 0;
+
+      totalDurationSeconds = pkg.durationMinutes * 60;
+      remainingSeconds = totalDurationSeconds;
+
+      document.getElementById("exam-package-label").textContent = pkg.title;
+      document.getElementById("exam-student-info").textContent =
+        `${studentData.name} (${studentData.nisn}) • Kelas ${studentData.className}`;
+
+      switchView("view-exam");
+      renderCurrentQuestion();
+      renderNavGrid();
+      startTimer();
+    }
+
+    function switchView(viewId) {
+      ["view-register", "view-exam", "view-result"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 6. TIMER
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerUI();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      document.getElementById("timer-display").textContent =
+        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      const box = document.getElementById("timer-box");
+      if (remainingSeconds <= 180) {
+        box.className = "flex items-center gap-2 bg-rose-50 border border-rose-300 text-rose-700 px-4 py-2 rounded-xl font-mono font-extrabold text-lg sm:text-xl animate-pulse";
+      } else {
+        box.className = "flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-900 px-4 py-2 rounded-xl font-mono font-extrabold text-lg sm:text-xl";
+      }
+    }
+
+    // 7. RENDER SOAL & NAVIGASI
+    function renderCurrentQuestion() {
+      const q = examQuestions[currentIndex];
+      const total = examQuestions.length;
+
+      document.getElementById("q-number-badge").textContent = `Soal ${currentIndex + 1} / ${total}`;
+      document.getElementById("q-subject-badge").textContent = q.subject;
+      document.getElementById("q-text").textContent = q.q;
+
+      const doubtBadge = document.getElementById("q-doubt-badge");
+      doubtBadge.classList.toggle("hidden", !doubtFlags[currentIndex]);
+
+      const letters = ["A", "B", "C", "D"];
+      const optionsContainer = document.getElementById("q-options");
+      optionsContainer.innerHTML = q.options.map((opt, idx) => {
+        const isSelected = userAnswers[currentIndex] === idx;
+        return `
+          <button
+            type="button"
+            onclick="selectAnswer(${idx})"
+            class="w-full text-left flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border-2 transition ${
+              isSelected
+                ? "border-blue-700 bg-blue-50 text-blue-950 font-semibold shadow-xs"
+                : "border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50 text-slate-800"
+            }"
+          >
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ${
+              isSelected ? "bg-blue-800 text-white" : "bg-slate-100 text-slate-700"
+            }">${letters[idx]}</span>
+            <span class="text-sm sm:text-base leading-snug">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      const btnNext = document.getElementById("btn-next");
+      if (currentIndex === total - 1) {
+        btnNext.textContent = "Selesai";
+        btnNext.onclick = openConfirmModal;
+      } else {
+        btnNext.innerHTML = "Selanjutnya &rarr;";
+        btnNext.onclick = () => navigateQuestion(1);
+      }
+
+      updateAnsweredCount();
+    }
+
+    function selectAnswer(optIdx) {
+      userAnswers[currentIndex] = optIdx;
+      renderCurrentQuestion();
+      renderNavGrid();
+    }
+
+    function toggleDoubt() {
+      doubtFlags[currentIndex] = !doubtFlags[currentIndex];
+      renderCurrentQuestion();
+      renderNavGrid();
+    }
+
+    function navigateQuestion(step) {
+      const next = currentIndex + step;
+      if (next >= 0 && next < examQuestions.length) {
+        currentIndex = next;
+        renderCurrentQuestion();
+        renderNavGrid();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderCurrentQuestion();
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("q-nav-grid");
+      grid.innerHTML = examQuestions.map((_, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isDoubt = doubtFlags[idx];
+        const isAnswered = userAnswers[idx] !== null;
+
+        let colorClass = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        if (isDoubt) {
+          colorClass = "bg-amber-400 text-amber-950 border-amber-500 font-bold";
+        } else if (isAnswered) {
+          colorClass = "bg-emerald-600 text-white border-emerald-700 font-bold";
+        }
+
+        const activeRing = isCurrent ? "ring-2 ring-blue-900 ring-offset-2 border-blue-900" : "";
+        return `
+          <button
+            type="button"
+            onclick="jumpToQuestion(${idx})"
+            class="h-10 rounded-lg border text-sm font-semibold transition flex items-center justify-center ${colorClass} ${activeRing}"
+          >
+            ${idx + 1}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateAnsweredCount() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      document.getElementById("answered-count").textContent = `${answered} / ${examQuestions.length} Terjawab`;
+    }
+
+    // 8. MODAL KONFIRMASI
+    function openConfirmModal() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      const doubtCount = doubtFlags.filter(Boolean).length;
+      const textEl = document.getElementById("confirm-modal-text");
+
+      if (unanswered > 0 || doubtCount > 0) {
+        textEl.textContent = `Masih terdapat ${unanswered} soal belum dijawab dan ${doubtCount} soal ditandai ragu-ragu. Yakin ingin mengumpulkan sekarang?`;
+      } else {
+        textEl.textContent = "Semua soal sudah Anda jawab. Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil?";
+      }
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    }
+
+    // 9. SELESAI & PEMBAHASAN
+    function finishExam() {
+      closeConfirmModal();
+      clearInterval(timerInterval);
+
+      const usedSeconds = totalDurationSeconds - remainingSeconds;
+      const usedMins = Math.floor(usedSeconds / 60);
+      const usedSecs = usedSeconds % 60;
+
+      let correct = 0;
+      examQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) correct++;
+      });
+
+      const total = examQuestions.length;
+      const wrong = total - correct;
+      const score = Math.round((correct / total) * 100);
+
+      let grade = "Perlu Pendampingan";
+      if (score >= 90) grade = "Sangat Baik (A)";
+      else if (score >= 80) grade = "Baik (B)";
+      else if (score >= 70) grade = "Cukup (C)";
+
+      document.getElementById("res-name").textContent = studentData.name;
+      document.getElementById("res-meta").textContent =
+        `NISN: ${studentData.nisn} • Kelas ${studentData.className} • ${studentData.packageTitle}`;
+      document.getElementById("res-score").textContent = score;
+      document.getElementById("res-grade").textContent = grade;
+      document.getElementById("res-total").textContent = total;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-duration").textContent = `${usedMins}m ${usedSecs}d`;
+
+      renderReview();
+      switchView("view-result");
+    }
+
+    function renderReview() {
+      const letters = ["A", "B", "C", "D"];
+      const container = document.getElementById("review-container");
+
+      container.innerHTML = examQuestions.map((q, idx) => {
+        const uAns = userAnswers[idx];
+        const isCorrect = uAns === q.answer;
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Benar</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">${uAns === null ? "Tidak Dijawab" : "Salah"}</span>`;
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          let cls = "bg-slate-50 border-slate-200 text-slate-700";
+          if (optIdx === q.answer) {
+            cls = "bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold";
+          } else if (optIdx === uAns && uAns !== q.answer) {
+            cls = "bg-rose-50 border-rose-400 text-rose-900 font-semibold";
+          }
+          return `
+            <div class="px-3.5 py-2 rounded-lg border text-sm flex items-center gap-2 ${cls}">
+              <span class="font-bold">${letters[optIdx]}.</span>
+              <span>${opt}</span>
+              ${optIdx === q.answer ? `<span class="ml-auto text-xs font-bold text-emerald-700">&#10003; Kunci</span>` : ""}
+              ${optIdx === uAns && uAns !== q.answer ? `<span class="ml-auto text-xs font-bold text-rose-700">&#10007; Jawaban Anda</span>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="print-card bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-xs font-bold">No. ${idx + 1}</span>
+                <span class="text-xs font-semibold text-slate-500">${q.subject}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <p class="text-sm sm:text-base font-medium text-slate-900 whitespace-pre-line mb-3">${q.q}</p>
+            <div class="space-y-2 mb-3">${optionsHtml}</div>
+            <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-3.5 text-xs sm:text-sm text-blue-950">
+              <strong class="block text-blue-900 mb-0.5">Pembahasan:</strong>
+              ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetApp() {
+      clearInterval(timerInterval);
+      document.getElementById("register-form").reset();
+      selectedPackageId = "";
+      document.querySelectorAll(".package-option").forEach(el => {
+        el.classList.remove("border-blue-600", "bg-blue-50/60", "ring-1", "ring-blue-600");
+      });
+      validateRegisterForm();
+      switchView("view-register");
+    }
+  </script>
+</body>
+</html>
+```
